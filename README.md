@@ -130,11 +130,20 @@ included.
 sha256sum -c SHA256SUMS.txt     # with the zip in the same folder
 ```
 
+## License
+
+The kit's own code — the GUI, CLI, pipeline, port sources and documentation — is
+**MIT** licensed; see [LICENSE](LICENSE). The vendored ReXGlue SDK keeps its own
+**BSD-3-Clause** license and notices, and the `rexglue` tool built from it is
+**GPL-2.0-or-later** because it embeds the GNU binutils PowerPC disassembler.
+The bundled third-party libraries keep their own terms;
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists every component and its
+license file.
+
 ## Legal
 
 No game data and no saves are distributed here. Use an ISO you legally own; the
-output contains data extracted from your ISO, so do not redistribute it. The
-bundled ReXGlue SDK keeps its own license and notices. Built on
+output contains data extracted from your ISO, so do not redistribute it. Built on
 [ReXGlue](https://github.com/rexglue/rexglue-sdk), which builds on
 [Xenia](https://github.com/xenia-project) and
 [XenonRecomp](https://github.com/hedge-dev/XenonRecomp).
