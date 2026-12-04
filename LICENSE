@@ -19,32 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-## What this license covers
-
-This MIT license applies to the parts of the kit that are original to it:
-
-- `recompiler.py`, `recompiler_gui.py` and `recompiler_core.py`
-- `Start-GUI.sh`
-- `tools/` scripts written for this kit (the XDVDFS extractor, helpers)
-- `config/` and `project/` — the native port sources and release manifest
-- the documentation: this file, `README.md`, `THIRD-PARTY-NOTICES.md`
-
-## What this license does not cover
-
-The kit bundles the ReXGlue SDK and the libraries it builds with. Nothing in
-`sdk/` is relicensed here; each component keeps its own terms and its license
-files ship unchanged.
-
-- `sdk/` — ReXGlue 0.12.0, **BSD-3-Clause** (`sdk/LICENSE`), including the Xenia
-  notice. Upstream: <https://github.com/rexglue/rexglue-sdk>
-- the `rexglue` tool built from `sdk/` — **GPL-2.0-or-later**, because it embeds
-  the GNU binutils PowerPC disassembler (`sdk/src/rexglue/NOTICE`,
-  `sdk/tools/binutils/LICENSE`, `sdk/docs/licenses/disasm/COPYING`)
-- `sdk/thirdparty/` and `sdk/docs/licenses/` — third-party libraries, each under
-  its own license as listed in `THIRD-PARTY-NOTICES.md`
-
-No game data and no saves are licensed or distributed here, under this or any
-other license. You still need your own copy of the game.

@@ -5,6 +5,17 @@ builds with. This file records them and where their notices live. The kit's own
 MIT license (`LICENSE`) does not relicence any of this code, and every license
 file listed here is shipped unchanged.
 
+## Scope of the kit's MIT license
+
+`LICENSE` covers the parts of the kit that are original to it:
+`recompiler.py`, `recompiler_gui.py`, `recompiler_core.py`, `Start-GUI.sh`, the
+kit's own scripts in `tools/`, `config/`, `project/`, and the documentation.
+
+It does not cover anything in `sdk/`. That directory keeps its own terms: the
+ReXGlue SDK under BSD-3-Clause (`sdk/LICENSE`), the `rexglue` tool under
+GPL-2.0-or-later because it embeds the bundled binutils disassembler
+(`sdk/src/rexglue/NOTICE`), and the third-party libraries listed below.
+
 ## ReXGlue SDK — `sdk/`
 
 - Version 0.12.0, upstream <https://github.com/rexglue/rexglue-sdk>.
