@@ -27,6 +27,8 @@
     ],
     "done": [
       "{install}/IronMan-Native/recompile.json",
+      "{install}/IronMan-Native/Play.sh",
+      "{install}/IronMan-Native/config/ironman.toml",
       "{install}/IronMan-Native/game/Default.xex",
       "{install}/IronMan-Native/bin/ironman"
     ],
