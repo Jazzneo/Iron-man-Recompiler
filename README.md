@@ -9,9 +9,10 @@ hands you an executable plus a `Play.sh`.
 The kit contains **no game data and no saves**. The ISO is the only input, and
 the build writes its output to a folder outside the kit.
 
-**[Download the kit](https://github.com/Jazzneo/Iron-man-Recompiler/releases)** —
-`IronMan-Recompiler.zip`, 114 MB. Verify it with `SHA256SUMS.txt`, unpack, run
-`./Start-GUI.sh`.
+**[Download the kit](https://github.com/Jazzneo/Iron-man-Recompiler/releases/latest)** —
+`IronMan-Recompiler.zip`, 114 MB. The release also carries the archive's
+`.sha256` file, and `SHA256SUMS.txt` holds the same hash in this repository.
+Verify it, unpack it, then run `./Start-GUI.sh`.
 
 ## What's in the zip
 
@@ -121,6 +122,9 @@ a host whose glibc is no newer than SteamOS's. No prebuilt Deck package is
 included.
 
 ## Checksum
+
+`IronMan-Recompiler.zip` SHA-256:
+`e1c1a94d4c6dd3641cefd925c762b37b3fc37c1c32ffea43deb72ceb5652dbd7`
 
 ```bash
 sha256sum -c SHA256SUMS.txt     # with the zip in the same folder
