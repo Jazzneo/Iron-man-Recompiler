@@ -46,6 +46,7 @@ RecompLauncher reads `recomplauncher.json`.
 | CLI | `python3 recompiler.py --cli --iso ... --output ... --jobs N` |
 | `--check` | Validates the toolchain and the ISO without building |
 | `--prepare` | RecompLauncher's setup step: headless, `progress` lines, rebuilds from the kept data |
+| `--play` | RecompLauncher's start: hands over to the built game's `Play.sh` |
 | Extractor | Reads the XDVDFS volume straight from the ISO |
 | SDK build | Compiles ReXGlue and its CLI (`rexgluerd`) |
 | Codegen + link | Recompiles the game to C++ and builds the native binary |
@@ -97,19 +98,21 @@ python3 recompiler.py --check --iso "Iron Man (USA, Europe) (En,Fr,De,Es,It).iso
 `recomplauncher.json` at the top of the archive lets RecompLauncher install the
 kit. The player points the launcher at their ISO, it runs
 `recompiler.py --prepare` as a windowless setup step (`progress 0..1` lines, the
-ISO checked against title ID `534507F2`), and Play starts
+ISO checked against title ID `534507F2`), and Play starts the same shipped
+program, `recompiler.py --play <build>`, which hands over to the built
 `IronMan-Native/Play.sh`. The step keeps the extracted data (`keeps_copy`), so
 after a release update it rebuilds without the ISO if the player deleted it.
 Saves, settings and logs live in the launcher's data folder (`{data}`), which
 `Play.sh` receives as `RECOMPLAUNCHER_DATA`; without it they stay in `user/`
-next to the script, as before.
+next to the script, as before. Saves are `{data}/534507F2/` and the achievements
+file `{data}/achievements/534507F2.toml`.
 
 The ISO is checked by its Xbox 360 title ID (`534507F2`), so the launcher can
 show Verified Copies, and the settings it writes are the same keys as
 `config/ironman.toml`.
 
-Rebuild the archive with `tools/pack-release.sh`, which puts the kit's files at
-the top, next to the manifest.
+Rebuild the archive with `tools/pack-release.sh <output.zip>`, which puts the
+kit's files at the top, next to the manifest and `recompiler.py`.
 
 ## The output folder
 
@@ -159,6 +162,11 @@ The pipeline lives in `recompiler_core.py`; the GUI is only a front end.
   variable, the old `user/` folder beside `Play.sh` is used, as before.
 - Wrong files are refused with `wrong-input game …` and exit 2: a 1 MiB file in
   0.1 s, a 1.2 GB image without an Xbox 360 partition in 0.6 s.
+- `recompiler.py --play <build>` handed over to `Play.sh` with its arguments and
+  environment, and came back with the game's exit code; a missing build exits 1
+  with a message, and `--play` with no folder exits 2.
+- The program `start.program` names (`recompiler.py`) is at the top of the
+  archive, next to `recomplauncher.json`, as the launcher's own check requires.
 
 ## Steam Deck
 
@@ -170,7 +178,7 @@ included.
 ## Checksum
 
 `V1.1.0`, `IronMan-Recompiler-v1.1.0-Linux-x64.zip` SHA-256:
-`c2c3113a9c49805c13cbc8c6c49ded2e3d1a1721e46557e57660382066b073ab`
+`4ed6aee638e1a2900166b2b705b5ef00cf8c0614c472d5a7c8bf0b7137044bab`
 
 `V1.0.0`, `IronMan-Recompiler.zip` SHA-256:
 `e1c1a94d4c6dd3641cefd925c762b37b3fc37c1c32ffea43deb72ceb5652dbd7`
