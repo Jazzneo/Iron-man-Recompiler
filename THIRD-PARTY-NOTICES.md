@@ -53,7 +53,7 @@ Paths are relative to the kit root (`IronMan-Recompiler/`).
 | libmspack | LGPL-2.1 | `sdk/thirdparty/libmspack/libmspack/COPYING.LIB` |
 | cabextract | GPL-2.0-or-later | `sdk/thirdparty/libmspack/README.md` |
 | MoltenVK | Apache-2.0 | `sdk/docs/licenses/MoltenVK/LICENSE` |
-| pe (PE image header) | Microsoft Corporation header with no license text in the file; ships unchanged inside the vendored SDK, is not covered by the kit's MIT license, and is kept alongside `sdk/LICENSE` | `sdk/thirdparty/pe/pe_image.h` |
+| pe (PE image header) | Microsoft Corporation header with no license text in the file; ships unchanged inside the vendored SDK, is not covered by the kit's MIT license, and sits in the vendored tree at `sdk/thirdparty/pe/` | `sdk/thirdparty/pe/pe_image.h` |
 | ProggyFonts | MIT | `sdk/docs/licenses/ProggyFonts/LICENSE` |
 | RenderDoc | MIT | `sdk/docs/licenses/renderdoc/LICENSE` |
 | SDL3 | Zlib | `sdk/thirdparty/sdl3/LICENSE.txt` |
@@ -64,13 +64,19 @@ Paths are relative to the kit root (`IronMan-Recompiler/`).
 | Tracy | BSD-3-Clause | `sdk/thirdparty/tracy/LICENSE` |
 | toml++ | MIT | `sdk/thirdparty/tomlplusplus/LICENSE` |
 | Vulkan-Headers | Apache-2.0 / MIT | `sdk/thirdparty/Vulkan-Headers/LICENSE.md` |
-| Vulkan-Loader | Apache-2.0 | `sdk/docs/licenses/Vulkan-Loader/LICENSE.txt` |
+| Vulkan-Loader | Apache-2.0, with CC-BY-4.0, HPND-Kevlin-Henney, MIT and MIT-Khronos-old texts alongside | `sdk/docs/licenses/Vulkan-Loader/LICENSE.txt`, `sdk/docs/licenses/Vulkan-Loader/LICENSES/` |
 | VulkanMemoryAllocator | MIT | `sdk/thirdparty/VulkanMemoryAllocator/LICENSE.txt` |
 | xxHash | BSD-2-Clause (library); GPL-2.0 (CLI) | `sdk/thirdparty/xxHash/LICENSE`, `sdk/thirdparty/xxHash/cli/COPYING` |
 
 cabextract's vendored tree has no separate `COPYING` file: its license is stated
 in `sdk/thirdparty/libmspack/README.md`, and the GPL-2.0 text itself ships with
 the bundled binutils at `sdk/tools/binutils/LICENSE`.
+
+Several components also carry licenses in nested sub-trees — for example
+`sdk/thirdparty/sdl3/src/hidapi/`, `sdk/thirdparty/inja/third_party/`,
+`sdk/thirdparty/tracy/public/libbacktrace/`, `sdk/thirdparty/simde/test/munit/`
+and `sdk/thirdparty/xxHash/tests/`. Those files ship unchanged too; the table
+names the license that governs each component, not every nested notice.
 
 ## Keeping the notices intact
 
