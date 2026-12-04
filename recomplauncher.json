@@ -25,7 +25,11 @@
       "--out",
       "{install}/IronMan-Native"
     ],
-    "done": ["{install}/IronMan-Native/recompile.json"],
+    "done": [
+      "{install}/IronMan-Native/recompile.json",
+      "{install}/IronMan-Native/game/Default.xex",
+      "{install}/IronMan-Native/bin/ironman"
+    ],
     "keeps_copy": true
   },
   "config": [
@@ -106,7 +110,7 @@
     "logs": [{ "path": "{data}/logs" }],
     "saves": [{ "path": "{data}/534507F2" }]
   },
-  "saves": ["{data}/534507F2", "{data}/achievements/534507F2.toml"],
+  "saves": ["{data}/534507F2", "{data}/achievements"],
   "actions": [
     { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
     { "id": "logs", "label": "Open Logs Folder", "open": "logs" }

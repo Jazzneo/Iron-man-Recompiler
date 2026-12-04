@@ -104,8 +104,12 @@ program, `recompiler.py --play <build>`, which hands over to the built
 after a release update it rebuilds without the ISO if the player deleted it.
 Saves, settings and logs live in the launcher's data folder (`{data}`), which
 `Play.sh` receives as `RECOMPLAUNCHER_DATA`; without it they stay in `user/`
-next to the script, as before. Saves are `{data}/534507F2/` and the achievements
-file `{data}/achievements/534507F2.toml`.
+next to the script, as before. Saves are `{data}/534507F2/` and `{data}/achievements/`
+(the unlock file is named after the title, `534507F2.toml`).
+
+The launcher's `prepare.done` lists `recompile.json`, `game/Default.xex` and
+`bin/ironman`, so a player who deletes the extracted data or the executable is
+sent back through setup instead of getting a game that cannot start.
 
 The ISO is checked by its Xbox 360 title ID (`534507F2`), so the launcher can
 show Verified Copies, and the settings it writes are the same keys as
@@ -169,6 +173,8 @@ The pipeline lives in `recompiler_core.py`; the GUI is only a front end.
   archive, next to `recomplauncher.json`, as the launcher's own check requires.
 - Deleting the extracted data makes the setup step answer `wrong-input game …`
   and ask for the ISO again, instead of failing with a locked "Already built".
+- `--play` refuses an incomplete build (missing `Play.sh`, `bin/ironman` or
+  `game/Default.xex`) with exit 1 and a "run the setup again" message.
 
 ## Steam Deck
 
@@ -180,7 +186,7 @@ included.
 ## Checksum
 
 `V1.1.0`, `IronMan-Recompiler-v1.1.0-Linux-x64.zip` SHA-256:
-`9db8740ae0b5ed4dfdeaa0d142396101621f2894be6757768da22fa1a88c1628`
+`ea87cef4f2cacf32579fad5b1534579a4ba988517f8dd0b1730bb0bab7014586`
 
 `V1.0.0`, `IronMan-Recompiler.zip` SHA-256:
 `e1c1a94d4c6dd3641cefd925c762b37b3fc37c1c32ffea43deb72ceb5652dbd7`
