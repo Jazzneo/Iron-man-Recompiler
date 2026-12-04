@@ -36,21 +36,24 @@ texts: `sdk/tools/binutils/LICENSE`, `sdk/docs/licenses/disasm/COPYING`.
 
 ## Bundled libraries — `sdk/thirdparty/`
 
+Paths are relative to the kit root (`IronMan-Recompiler/`).
+
 | Component | License | Notice |
 | --- | --- | --- |
 | Catch2 | BSL-1.0 | `sdk/thirdparty/catch2/LICENSE.txt` |
 | CLI11 | BSD-3-Clause | `sdk/thirdparty/cli11/LICENSE` |
 | GNU binutils PowerPC disassembler | GPL-2.0-or-later | `sdk/docs/licenses/disasm/COPYING` |
 | dxbc | MIT | `sdk/docs/licenses/dxbc/LICENSE` |
-| DirectX Shader Compiler | MIT (LLVM release license) | `sdk/docs/licenses/dxc/LICENSE.TXT` |
+| DirectX Shader Compiler | UIUC/NCSA (the file is headed "LLVM Release License") | `sdk/docs/licenses/dxc/LICENSE.TXT` |
 | excrypt | BSD-3-Clause | `sdk/thirdparty/excrypt/LICENSE` |
-| FFmpeg | LGPL-2.1-or-later, or GPL-2.0-or-later depending on the build | `sdk/thirdparty/FFmpeg/COPYING.LGPLv2.1`, `sdk/thirdparty/FFmpeg/COPYING.GPLv2` |
+| FFmpeg | LGPL-2.1-or-later, or GPL-2.0-or-later depending on the build | `sdk/thirdparty/FFmpeg/COPYING.LGPLv2.1`, `sdk/thirdparty/FFmpeg/COPYING.GPLv2`; the generated lists in `sdk/thirdparty/ffmpeg-overlay/` belong to this component |
 | glslang | Apache-2.0 and others (see file) | `sdk/thirdparty/glslang/LICENSE.txt` |
 | Dear ImGui | MIT | `sdk/thirdparty/imgui/LICENSE.txt` |
 | inja | MIT | `sdk/thirdparty/inja/LICENSE` |
 | libmspack | LGPL-2.1 | `sdk/thirdparty/libmspack/libmspack/COPYING.LIB` |
 | cabextract | GPL-2.0-or-later | `sdk/thirdparty/libmspack/README.md` |
 | MoltenVK | Apache-2.0 | `sdk/docs/licenses/MoltenVK/LICENSE` |
+| pe (PE image header) | Microsoft Corporation header with no license text in the file; redistributed as part of the vendored SDK | `sdk/thirdparty/pe/pe_image.h` |
 | ProggyFonts | MIT | `sdk/docs/licenses/ProggyFonts/LICENSE` |
 | RenderDoc | MIT | `sdk/docs/licenses/renderdoc/LICENSE` |
 | SDL3 | Zlib | `sdk/thirdparty/sdl3/LICENSE.txt` |
@@ -64,8 +67,6 @@ texts: `sdk/tools/binutils/LICENSE`, `sdk/docs/licenses/disasm/COPYING`.
 | Vulkan-Loader | Apache-2.0 | `sdk/docs/licenses/Vulkan-Loader/LICENSE.txt` |
 | VulkanMemoryAllocator | MIT | `sdk/thirdparty/VulkanMemoryAllocator/LICENSE.txt` |
 | xxHash | BSD-2-Clause (library); GPL-2.0 (CLI) | `sdk/thirdparty/xxHash/LICENSE`, `sdk/thirdparty/xxHash/cli/COPYING` |
-
-Paths are relative to the kit root (`IronMan-Recompiler/`).
 
 cabextract's vendored tree has no separate `COPYING` file: its license is stated
 in `sdk/thirdparty/libmspack/README.md`, and the GPL-2.0 text itself ships with

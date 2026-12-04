@@ -133,12 +133,13 @@ sha256sum -c SHA256SUMS.txt     # with the zip in the same folder
 ## License
 
 The kit's own code — the GUI, CLI, pipeline, port sources and documentation — is
-**MIT** licensed; see [LICENSE](LICENSE). The vendored ReXGlue SDK keeps its own
-**BSD-3-Clause** license and notices, and the `rexglue` tool built from it is
-**GPL-2.0-or-later** because it embeds the GNU binutils PowerPC disassembler.
-The bundled third-party libraries keep their own terms;
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists every component and its
-license file.
+**MIT** licensed; see [LICENSE](LICENSE). The vendored ReXGlue SDK and the
+bundled third-party libraries keep their own terms, and the `rexglue` tool built
+from them is GPL-2.0-or-later; [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
+holds the component list and the scope carve-out.
+
+The `V1.0.0` archive was cut before these files were added; the same terms apply
+to it.
 
 ## Legal
 
