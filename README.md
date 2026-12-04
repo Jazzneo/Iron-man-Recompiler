@@ -167,6 +167,8 @@ The pipeline lives in `recompiler_core.py`; the GUI is only a front end.
   with a message, and `--play` with no folder exits 2.
 - The program `start.program` names (`recompiler.py`) is at the top of the
   archive, next to `recomplauncher.json`, as the launcher's own check requires.
+- Deleting the extracted data makes the setup step answer `wrong-input game …`
+  and ask for the ISO again, instead of failing with a locked "Already built".
 
 ## Steam Deck
 
@@ -178,7 +180,7 @@ included.
 ## Checksum
 
 `V1.1.0`, `IronMan-Recompiler-v1.1.0-Linux-x64.zip` SHA-256:
-`4ed6aee638e1a2900166b2b705b5ef00cf8c0614c472d5a7c8bf0b7137044bab`
+`9db8740ae0b5ed4dfdeaa0d142396101621f2894be6757768da22fa1a88c1628`
 
 `V1.0.0`, `IronMan-Recompiler.zip` SHA-256:
 `e1c1a94d4c6dd3641cefd925c762b37b3fc37c1c32ffea43deb72ceb5652dbd7`
