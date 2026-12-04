@@ -1,5 +1,7 @@
 # Iron Man Recompiler
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 Turn **your own** Xbox 360 disc of *Iron Man* into a native Linux game — no
 emulator, no interpreter. This kit drives the
 [ReXGlue](https://github.com/rexglue/rexglue-sdk) recompiler: it extracts your
@@ -7,33 +9,43 @@ ISO, translates `Default.xex` into C++, builds it against the bundled SDK and
 hands you an executable plus a `Play.sh`.
 
 The kit contains **no game data and no saves**. The ISO is the only input, and
-the build writes its output to a folder outside the kit.
+the build writes its output to a folder outside the kit. Under RecompLauncher
+the kit is the game's own folder and the build goes to `IronMan-Native/` inside
+it, which the launcher keeps with the game.
 
 **[Download the kit](https://github.com/Jazzneo/Iron-man-Recompiler/releases/latest)** —
-`IronMan-Recompiler.zip`, 114 MB. The release also carries the archive's
+the Linux x64 zip (`IronMan-Recompiler-v1.1.0-Linux-x64.zip` from `V1.1.0` on;
+`IronMan-Recompiler.zip` in `V1.0.0`). The release also carries the archive's
 `.sha256` file, and `SHA256SUMS.txt` holds the same hash in this repository.
-Verify it, unpack it, then run `./Start-GUI.sh`.
+Verify it, unpack it, then run `./Start-GUI.sh`. The same zip also installs
+from [RecompLauncher](https://recomplauncher.com), which runs the build itself
+and keeps saves and settings in its own data folder.
 
 ## What's in the zip
 
 ```
-IronMan-Recompiler/
-  Start-GUI.sh          launcher for the Tk GUI
-  recompiler.py         entry point (GUI, --cli, --check)
-  recompiler_core.py    the build pipeline
-  recompiler_gui.py     Tkinter front end
-  project/              native port sources + release manifest
-  config/               default game settings
-  tools/                XDVDFS extractor, environment helper
-  sdk/                  vendored ReXGlue SDK source
-  README.md             full instructions
+Start-GUI.sh            launcher for the Tk GUI
+recompiler.py           entry point (GUI, --cli, --check, --prepare)
+recompiler_core.py      the build pipeline
+recompiler_gui.py       Tkinter front end
+recomplauncher.json     RecompLauncher manifest
+project/                native port sources + release manifest
+config/                 default game settings
+tools/                  XDVDFS extractor, environment helper, pack-release.sh
+sdk/                    vendored ReXGlue SDK source
+README.md               full instructions
 ```
+
+The `V1.0.0` archive unpacks these into an `IronMan-Recompiler/` folder. From
+the next release they sit at the top of the archive, which is where
+RecompLauncher reads `recomplauncher.json`.
 
 | Piece | What it does |
 | --- | --- |
 | GUI | Pick the ISO and output folder, watch the log, cancel cleanly |
 | CLI | `python3 recompiler.py --cli --iso ... --output ... --jobs N` |
 | `--check` | Validates the toolchain and the ISO without building |
+| `--prepare` | RecompLauncher's setup step: headless, `progress` lines, rebuilds from the kept data |
 | Extractor | Reads the XDVDFS volume straight from the ISO |
 | SDK build | Compiles ReXGlue and its CLI (`rexgluerd`) |
 | Codegen + link | Recompiles the game to C++ and builds the native binary |
@@ -58,7 +70,8 @@ are release-specific. Tested XEX:
 
 ## Quick start
 
-1. `unzip IronMan-Recompiler.zip && cd IronMan-Recompiler`
+1. Unzip the release (`V1.0.0` has an `IronMan-Recompiler/` folder; later
+   archives put the files at the top) and enter that folder.
 2. `./Start-GUI.sh`
 3. Pick the Xbox 360 ISO.
 4. Pick an output folder **outside this kit** (default `~/IronMan-Native`).
@@ -79,6 +92,25 @@ python3 recompiler.py --check --iso "Iron Man (USA, Europe) (En,Fr,De,Es,It).iso
 
 `--force-extract` replaces previously extracted data.
 
+## RecompLauncher
+
+`recomplauncher.json` at the top of the archive lets RecompLauncher install the
+kit. The player points the launcher at their ISO, it runs
+`recompiler.py --prepare` as a windowless setup step (`progress 0..1` lines, the
+ISO checked against title ID `534507F2`), and Play starts
+`IronMan-Native/Play.sh`. The step keeps the extracted data (`keeps_copy`), so
+after a release update it rebuilds without the ISO if the player deleted it.
+Saves, settings and logs live in the launcher's data folder (`{data}`), which
+`Play.sh` receives as `RECOMPLAUNCHER_DATA`; without it they stay in `user/`
+next to the script, as before.
+
+The ISO is checked by its Xbox 360 title ID (`534507F2`), so the launcher can
+show Verified Copies, and the settings it writes are the same keys as
+`config/ironman.toml`.
+
+Rebuild the archive with `tools/pack-release.sh`, which puts the kit's files at
+the top, next to the manifest.
+
 ## The output folder
 
 ```
@@ -92,7 +124,9 @@ python3 recompiler.py --check --iso "Iron Man (USA, Europe) (En,Fr,De,Es,It).iso
 ```
 
 `bin/`, `game/`, `config/` and `Play.sh` are relocatable. `src/` is a build
-tree tied to the kit's SDK.
+tree tied to the kit's SDK. Under RecompLauncher the `user/` files live in its
+data folder instead, and the build folder is `IronMan-Native/` inside the
+installed kit.
 
 ## How it works
 
@@ -113,6 +147,18 @@ The pipeline lives in `recompiler_core.py`; the GUI is only a front end.
   clean, no `user/` directory created.
 - The resulting build launched under Xvfb at 1280×800 for 30 s: Vulkan swapchain
   created, controller 0 connected, no crash, no save files.
+- RecompLauncher's setup step (`--prepare --game=… --out …`), fresh folder,
+  same ISO: full SDK build, extraction, codegen and link, `progress` lines from
+  0.02 to 1, exit 0, `recompile.json` written.
+- A second run, with and without the ISO, answered `progress 1 Already built`
+  in 35 ms. Editing a port file makes it rebuild instead.
+- With the ISO gone (`keeps_copy`), the step rebuilt from the kept game data,
+  exit 0.
+- `Play.sh` under Xvfb with `RECOMPLAUNCHER_DATA`: settings, logs and the shader
+  cache landed in that folder and no `user/` appeared in the build. Without the
+  variable, the old `user/` folder beside `Play.sh` is used, as before.
+- Wrong files are refused with `wrong-input game …` and exit 2: a 1 MiB file in
+  0.1 s, a 1.2 GB image without an Xbox 360 partition in 0.6 s.
 
 ## Steam Deck
 
@@ -123,11 +169,14 @@ included.
 
 ## Checksum
 
-`IronMan-Recompiler.zip` SHA-256:
+`V1.1.0`, `IronMan-Recompiler-v1.1.0-Linux-x64.zip` SHA-256:
+`c2c3113a9c49805c13cbc8c6c49ded2e3d1a1721e46557e57660382066b073ab`
+
+`V1.0.0`, `IronMan-Recompiler.zip` SHA-256:
 `e1c1a94d4c6dd3641cefd925c762b37b3fc37c1c32ffea43deb72ceb5652dbd7`
 
 ```bash
-sha256sum -c SHA256SUMS.txt     # with the zip in the same folder
+sha256sum -c SHA256SUMS.txt     # with the zips in the same folder
 ```
 
 ## License

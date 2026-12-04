@@ -1,1 +1,2 @@
+c2c3113a9c49805c13cbc8c6c49ded2e3d1a1721e46557e57660382066b073ab  IronMan-Recompiler-v1.1.0-Linux-x64.zip
 e1c1a94d4c6dd3641cefd925c762b37b3fc37c1c32ffea43deb72ceb5652dbd7  IronMan-Recompiler.zip
