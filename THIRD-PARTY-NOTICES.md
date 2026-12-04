@@ -53,7 +53,7 @@ Paths are relative to the kit root (`IronMan-Recompiler/`).
 | libmspack | LGPL-2.1 | `sdk/thirdparty/libmspack/libmspack/COPYING.LIB` |
 | cabextract | GPL-2.0-or-later | `sdk/thirdparty/libmspack/README.md` |
 | MoltenVK | Apache-2.0 | `sdk/docs/licenses/MoltenVK/LICENSE` |
-| pe (PE image header) | Microsoft Corporation header with no license text in the file; redistributed as part of the vendored SDK | `sdk/thirdparty/pe/pe_image.h` |
+| pe (PE image header) | Microsoft Corporation header with no license text in the file; ships unchanged inside the vendored SDK, is not covered by the kit's MIT license, and is kept alongside `sdk/LICENSE` | `sdk/thirdparty/pe/pe_image.h` |
 | ProggyFonts | MIT | `sdk/docs/licenses/ProggyFonts/LICENSE` |
 | RenderDoc | MIT | `sdk/docs/licenses/renderdoc/LICENSE` |
 | SDL3 | Zlib | `sdk/thirdparty/sdl3/LICENSE.txt` |
@@ -74,8 +74,10 @@ the bundled binutils at `sdk/tools/binutils/LICENSE`.
 
 ## Keeping the notices intact
 
-Nothing above is modified, moved or rewritten by this project. If you
-redistribute the kit or a build made with it:
+None of these license files is modified, moved or rewritten by this project. The
+vendored SDK's own build files were adapted where the kit needed it, but every
+notice and license text stays as upstream shipped it. If you redistribute the kit
+or a build made with it:
 
 - **Source redistribution** — keep `sdk/LICENSE`, `sdk/src/rexglue/NOTICE`,
   `sdk/tools/binutils/LICENSE` and the third-party license files listed here.
